@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://pva-front.github.io/"><img alt="Ver o site" src="https://img.shields.io/badge/ver%20o%20site-pva--front.github.io-c6ff3d?style=for-the-badge&labelColor=1c1c1f"></a>
+  <a href="https://pva-front.github.io/portifolio/"><img alt="Ver o site" src="https://img.shields.io/badge/ver%20o%20site-pva--front.github.io%2Fportifolio-c6ff3d?style=for-the-badge&labelColor=1c1c1f"></a>
   <img alt="HTML" src="https://img.shields.io/badge/HTML-1c1c1f?style=for-the-badge&logo=html5&logoColor=ff2e93">
   <img alt="CSS" src="https://img.shields.io/badge/CSS-1c1c1f?style=for-the-badge&logo=css3&logoColor=c6ff3d">
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-1c1c1f?style=for-the-badge&logo=javascript&logoColor=f6f4f1">
@@ -24,7 +24,7 @@ Um portfólio pensado como uma pequena experiência: paleta própria de quatro c
 (rosa choque `#ff2e93`, preto claro `#1c1c1f`, off-white `#f6f4f1` e verde-limão `#c6ff3d`),
 vidro líquido inspirado no iOS e animações lentas, que acompanham a rolagem.
 
-**🔗 Site no ar:** https://pva-front.github.io/
+**🔗 Site no ar:** https://pva-front.github.io/portifolio/
 
 ## ✦ Destaques
 
@@ -64,8 +64,8 @@ vidro líquido inspirado no iOS e animações lentas, que acompanham a rolagem.
 Não precisa instalar nada além de um navegador. Clone o repositório:
 
 ```bash
-git clone https://github.com/pva-front/pva-front.github.io.git
-cd pva-front.github.io
+git clone https://github.com/pva-front/portifolio.git
+cd portifolio
 ```
 
 Depois abra o `index.html` no navegador. Se preferir um servidor local:
