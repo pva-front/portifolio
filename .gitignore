@@ -1,0 +1,25 @@
+# Imagens que o site não usa (originais grandes e versões antigas).
+# Ficam só no computador, fora do repositório, para o site carregar rápido.
+imagens/image.png
+imagens/educaIAbanner.png
+imagens/foodSAFEbanner.png
+imagens/flor_lis_branca.png
+imagens/flor_lis_cinza.png
+imagens/flor_lis_preta.jpg
+imagens/FoodSafe.png
+imagens/github.png
+imagens/kaws.jpg
+imagens/logo-pva-branco.png
+imagens/logo-pva-preto.png
+imagens/night-mode_branco.png
+imagens/night-mode_cinza.png
+imagens/PVA-MENINOMALUQUINHO.jpeg
+imagens/preto&branco/
+
+# Sistema e editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.log

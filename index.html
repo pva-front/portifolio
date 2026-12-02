@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="claro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pva.</title>
+    <!-- aplica o tema salvo antes de desenhar a página (evita piscar) -->
+    <script>try { if (localStorage.getItem("tema") === "escuro") document.documentElement.classList.remove("claro"); } catch (e) {}
+    /* liga as animações de entrada antes do primeiro desenho, para o conteúdo começar invisível;
+       "carregando" trava a rolagem enquanto a tela de carregamento está visível */
+    document.documentElement.classList.add("anima", "carregando");</script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- TELA DE CARREGAMENTO (mesma estrutura do projeto KAWS): linha de scan, título grande,
+         status que muda, contador 00/100 e barra; sobe como uma cortina quando a página está pronta -->
+    <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Carregando o portfólio">
+        <div class="loader__scan" aria-hidden="true"></div>
+        <div class="loader__inner">
+            <p class="loader__kicker mono">PVA. <span class="xx">●</span> &nbsp;/&nbsp; PORTFÓLIO</p>
+            <p class="loader__title">PEDRO VIANA<br><em>FRONT-END</em></p>
+            <div class="loader__foot">
+                <p class="mono loader__status" id="loaderStatus">PREPARANDO A PÁGINA</p>
+                <p class="mono loader__count"><span id="loaderCount">00</span><span class="dim">/100</span></p>
+            </div>
+            <div class="loader__bar"><span id="loaderBar"></span></div>
+        </div>
+    </div>
+
+    <!-- Liquid glass: mapa de deslocamento em forma de lente.
+         Vermelho = deslocamento horizontal, verde = vertical; o centro cinza (128) não mexe,
+         e as bordas puxam o fundo para dentro, como a borda grossa de um vidro curvo. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="lgf" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+            <feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="mapa"
+                href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23ff0000'/%3E%3Cstop offset='1' stop-color='%23000000'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' x2='0' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300ff00'/%3E%3Cstop offset='1' stop-color='%23000000'/%3E%3C/linearGradient%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='200' height='100' fill='url(%23r)'/%3E%3Crect width='200' height='100' fill='url(%23g)' style='mix-blend-mode:screen'/%3E%3Crect x='16' y='14' width='168' height='72' rx='36' fill='%23808080' filter='url(%23b)'/%3E%3C/svg%3E"/>
+            <feDisplacementMap in="SourceGraphic" in2="mapa" scale="0.09" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </svg>
+    <div class="grao" aria-hidden="true"></div>
+
+    <div class="progresso" aria-hidden="true"></div>
+    <div class="fundo" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+
+    <header>
+        <div class="topo">
+            <span aria-hidden="true"></span>
+            <a href="#inicio" class="marca">Pedro Viana Alves</a>
+            <button class="theme lg" type="button" aria-label="Mudar para o tema escuro">
+                <!-- lua: aparece no tema claro -->
+                <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <!-- sol: aparece no tema escuro -->
+                <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
+        </div>
+        <nav class="nav-bar lg" aria-label="Principal">
+            <a href="#inicio">home.</a>
+            <a href="#eu">sobre mim.</a>
+            <a href="#projetos">projetos.</a>
+            <a href="#curriculo">currículo.</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="inicio1" id="inicio">
+            <div class="inicio2">
+                <span class="selo lg anim-fade-up"><span class="ponto"></span>Disponível para estágio</span>
+                <h1 class="titulo1 anim-fade-up">pva.</h1>
+                <p class="paragrafo1 anim-fade-up">
+                    Desenvolvedor <b>front-end</b> e estudante de Engenharia de Software na <b>FIAP</b>. Crio interfaces que funcionam, do Figma ao banco de dados.
+                </p>
+                <div class="botoes anim-fade-up">
+                    <a class="botao principal lg brilho" href="#projetos">Ver projetos <span class="seta">→</span></a>
+                    <a class="botao lg" href="#contato">Falar comigo</a>
+                </div>
+                <div class="icones anim-fade-up">
+                    <img decoding="async" class="icone" src="imagens/figma.png" alt="Figma" title="Figma">
+                    <img decoding="async" class="icone" src="imagens/css-3.png" alt="CSS" title="CSS">
+                    <img decoding="async" class="icone" src="imagens/html-5.png" alt="HTML" title="HTML">
+                    <img decoding="async" class="icone" src="imagens/js.png" alt="JavaScript" title="JavaScript">
+                    <span class="icone icone-svg" role="img" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></span>
+                    <img decoding="async" class="icone" src="imagens/python.png" alt="Python" title="Python">
+                    <img decoding="async" class="icone" src="imagens/mongoDB.png" alt="MongoDB" title="MongoDB">
+                </div>
+            </div>
+            <div class="foto-wrap anim-fade-right">
+                <div class="anel" aria-hidden="true"></div>
+                <img decoding="async" class="pedro" src="imagens/pva_sol.jpeg" alt="Foto de Pedro Viana Alves">
+            </div>
+        </section>
+
+        <div class="faixa" aria-hidden="true"><div class="faixa-trilho"></div></div>
+
+        <section class="sobre-mim">
+            <h1 id="eu" class="secao-titulo anim-fade-up">Sobre mim</h1>
+            <div class="intro vidro anim-fade-up">
+                <div class="intro-txt">
+                    <h2>Olá, eu sou o Pedro Viana Alves</h2>
+                    <p>Tenho 18 anos, sou formado no Ensino Médio Técnico em Informática pela FIAP School e hoje curso Bacharelado em Engenharia de Software na FIAP, com conclusão prevista para 2029.</p>
+                    <p>Já desenvolvi projetos completos como o <b>EducaIA</b>, uma plataforma de cursos sobre IA para iniciantes, e o <b>FoodSAFE</b>, um site sobre segurança alimentar com calculadora de IMC. Desde maio de 2026 trabalho como Jovem Aprendiz no Grupo Competition, onde atendo o público todos os dias.</p>
+                    <p>Busco um <b>estágio</b> para aprimorar minhas habilidades e ganhar experiência prática. Sou proativo, comprometido, gosto de trabalhar em equipe e estou sempre aprendendo.</p>
+                    <div class="tags">
+                        <span class="tag">Javascript</span>
+                        <span class="tag">Css</span>
+                        <span class="tag">Figma</span>
+                        <span class="tag">Html</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Git-Hub</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">MySQL</span>
+                    </div>
+                </div>
+                <img decoding="async" class="PVA" src="imagens/pvazinho.jpg" alt="Pedro">
+            </div>
+        </section>
+
+        <section id="projetos">
+            <h1 class="secao-titulo anim-fade-up">Projetos</h1>
+            <div class="card_contanier">
+                <article class="card_article anim-fade-up">
+                    <div class="card_midia"><img decoding="async" src="imagens/educaia-banner.jpg" alt="Banner do EducaIA: mesa com livros, caderno, notebook e um cérebro em rede" class="card_img" style="object-position: 78% center"></div>
+                    <div class="card_data vidro">
+                        <span class="card_descricao">Full stack · Node.js, JS, MongoDB</span>
+                        <h2 class="card_titulo">EducaIA</h2>
+                        <p class="card_texto">Cursos de inteligência artificial para iniciantes, com servidor e banco de dados próprios.</p>
+                        <div class="card_acoes">
+                            <span class="botao lg mini desativado" aria-disabled="true" title="O site do EducaIA ainda não está publicado">Em breve</span>
+                            <a class="botao lg mini" href="https://github.com/pva-front/EducaIA" target="_blank" rel="noopener" aria-label="Código do EducaIA no GitHub"><svg class="icone-gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="card_article anim-fade-up">
+                    <div class="card_midia"><img decoding="async" src="imagens/foodsafe-banner.jpg" alt="Banner do FoodSAFE: sacola com legumes e o logo FoodSAFE" class="card_img" style="object-position: 82% center"></div>
+                    <div class="card_data vidro">
+                        <span class="card_descricao">Front-end · JS, HTML, CSS</span>
+                        <h2 class="card_titulo">FoodSAFE</h2>
+                        <p class="card_texto">Segurança alimentar com calculadora de IMC interativa, feito sem frameworks.</p>
+                        <div class="card_acoes">
+                            <a class="botao principal lg mini" href="https://pva-front.github.io/FoodSAFE/" target="_blank" rel="noopener">Ver site <span class="seta" aria-hidden="true">↗</span></a>
+                            <a class="botao lg mini" href="https://github.com/pva-front/FoodSAFE" target="_blank" rel="noopener" aria-label="Código do FoodSAFE no GitHub"><svg class="icone-gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="card_article anim-fade-up">
+                    <div class="card_midia"><img decoding="async" src="imagens/kaws-banner.jpg" alt="Banner do KAWS: figura cinza na frente de um muro com grafite" class="card_img" style="object-position: 72% center"></div>
+                    <div class="card_data vidro">
+                        <span class="card_descricao">Front-end · HTML, CSS, JS</span>
+                        <h2 class="card_titulo">KAWS</h2>
+                        <p class="card_texto">Exposição digital inspirada em KAWS, com animações no scroll e player de vídeo.</p>
+                        <div class="card_acoes">
+                            <a class="botao principal lg mini" href="https://pva-front.github.io/kaws/" target="_blank" rel="noopener">Ver site <span class="seta" aria-hidden="true">↗</span></a>
+                            <a class="botao lg mini" href="https://github.com/pva-front/kaws" target="_blank" rel="noopener" aria-label="Código do KAWS no GitHub"><svg class="icone-gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="curriculo" id="curriculo">
+            <h1 class="secao-titulo anim-fade-up">Currículo</h1>
+            <div class="linha-tempo">
+                <div class="item vidro anim-fade-left"><span class="quando agora">mai 2026 – hoje</span><h3>Recepcionista (Jovem Aprendiz)</h3><p>Grupo Competition · atendimento ao público, recepção de clientes e visitantes.</p></div>
+                <div class="item vidro anim-fade-right"><span class="quando">2026 – 2029</span><h3>Bacharelado em Engenharia de Software</h3><p>FIAP</p></div>
+                <div class="item vidro anim-fade-left"><span class="quando">2023 – 2025</span><h3>Ensino Médio Técnico em Informática</h3><p>FIAP School</p></div>
+                <div class="item vidro anim-fade-right"><span class="quando">Idiomas</span><h3>Português nativo · Inglês intermediário · Espanhol básico</h3>
+                    <div class="barras"><i style="--v:100%;--c:var(--rosa)"></i><i style="--v:60%;--c:var(--limao)"></i><i style="--v:30%;--c:var(--texto)"></i></div></div>
+            </div>
+            <div class="botoes centro anim-fade-up">
+                <a class="botao principal lg brilho" href="curriculo.pdf" target="_blank" rel="noopener">Baixar currículo (PDF)</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ: bloco escuro com chamada, redes, colunas de links e marca d'água -->
+    <footer class="rodape" id="contato">
+        <div class="rodape-conteudo">
+            <div class="rodape-topo">
+                <div class="rodape-chamada">
+                    <h2 class="rodape-titulo">Vamos construir<br>algo juntos.</h2>
+                    <p class="rodape-local">São Paulo, SP · Disponível para estágio</p>
+                    <div class="rodape-sociais">
+                        <a class="social lg" href="https://www.linkedin.com/in/pva-viana" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                        <a class="social lg" href="https://github.com/pva-front" target="_blank" rel="noopener" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                        </a>
+                        <a class="social lg" href="mailto:pedropva07@gmail.com" aria-label="E-mail">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <nav class="rodape-colunas" aria-label="Rodapé">
+                    <div>
+                        <h3>Navegação</h3>
+                        <ul>
+                            <li><a href="#inicio">home</a></li>
+                            <li><a href="#eu">sobre mim</a></li>
+                            <li><a href="#projetos">projetos</a></li>
+                            <li><a href="#curriculo">currículo</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Projetos</h3>
+                        <ul>
+                            <li><a href="https://github.com/pva-front/EducaIA" target="_blank" rel="noopener">EducaIA</a></li>
+                            <li><a href="https://pva-front.github.io/FoodSAFE/" target="_blank" rel="noopener">FoodSAFE</a></li>
+                            <li><a href="https://pva-front.github.io/kaws/" target="_blank" rel="noopener">KAWS</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Contato</h3>
+                        <ul>
+                            <li><a href="https://www.linkedin.com/in/pva-viana" target="_blank" rel="noopener">LinkedIn</a></li>
+                            <li><a href="https://github.com/pva-front" target="_blank" rel="noopener">GitHub</a></li>
+                            <li><a href="mailto:pedropva07@gmail.com">E-mail</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="rodape-linha" aria-hidden="true"></div>
+
+            <div class="rodape-base">
+                <span class="rodape-nome">Pedro Viana Alves</span>
+                <a class="botao principal lg brilho voltar-topo" href="#inicio">Voltar ao topo
+                    <svg class="seta-cima" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="rodape-marca" aria-hidden="true">pva.</div>
+    </footer>
+    <script src="scrpit.js" defer></script>
+</body>
+</html>

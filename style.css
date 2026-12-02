@@ -1,0 +1,650 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Archivo+Black&display=swap');
+
+/* =========================================================
+   PALETA (só estas 4 cores + transparências delas)
+   rosa choque #ff2e93 · preto claro #1c1c1f · off-white #f6f4f1 · verde-limão #c6ff3d
+   ========================================================= */
+:root{
+    --rosa: #ff2e93;
+    --preto: #1c1c1f;
+    --preto-2: #26262a;      /* variação do preto claro para superfícies */
+    --offwhite: #f6f4f1;
+    --limao: #c6ff3d;
+
+    /* tema escuro */
+    --fundo: var(--preto);
+    --texto: var(--offwhite);
+    --suave: rgba(246,244,241,.68);
+    --vidro: rgba(246,244,241,.07);
+    --vidro-bloco: rgba(246,244,241,.085);
+    --borda: rgba(246,244,241,.16);
+    --sombra: rgba(28,28,31,.35);
+
+    --raio: 28px;
+    --gap: 24px;
+    --ease: cubic-bezier(.22,1,.36,1);   /* curva bem suave, sem quique */
+    --ease-entrada: cubic-bezier(.16,1,.3,1); /* entradas lentas e cinematográficas */
+    --t-entrada: 2.4s;
+    --t-hover: 1.1s;                     /* hovers: cor, fundo, sombra, sublinhado, brilho */
+    --t-tema: .95s;                      /* troca claro/escuro */
+    --largura: 1180px;
+}
+/* tema claro: é o padrão (a classe .claro já vem no <html>) */
+html.claro{
+    --fundo: var(--offwhite);
+    --texto: var(--preto);
+    --suave: rgba(28,28,31,.7);
+    --vidro: rgba(246,244,241,.62);
+    --vidro-bloco: rgba(246,244,241,.74);
+    --borda: rgba(246,244,241,.9);
+    --sombra: rgba(28,28,31,.12);
+}
+
+/* posição do brilho do vidro: registrada para poder ter transição suave */
+@property --mx{ syntax: "<percentage>"; inherits: true; initial-value: 30%; }
+@property --my{ syntax: "<percentage>"; inherits: true; initial-value: -10%; }
+
+*{ box-sizing: border-box; min-width: 0; font-family: 'Poppins', system-ui, sans-serif; }
+html{ overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 150px; scrollbar-width: thin; scrollbar-color: var(--rosa) transparent; }
+::-webkit-scrollbar{ width: 12px; }
+::-webkit-scrollbar-thumb{ border-radius: 9px; border: 3px solid transparent; background: linear-gradient(180deg,var(--rosa),var(--limao)) padding-box; }
+body{ margin: 0; background-color: var(--fundo); color: var(--texto); overflow-x: clip; transition: background-color var(--t-tema) var(--ease), color var(--t-tema) var(--ease); }
+img{ max-width: 100%; }
+a{ color: inherit; }
+a:focus-visible, button:focus-visible{ outline: 3px solid var(--rosa); outline-offset: 3px; }
+
+/* =========================================================
+   VIDRO LÍQUIDO
+   ========================================================= */
+.vidro{
+    position: relative;
+    isolation: isolate;
+    /* blocos grandes: fundo translúcido sem backdrop-filter (caro em área grande) */
+    background: var(--vidro-bloco);
+    border: 1px solid var(--borda);
+    box-shadow: inset 0 1.5px 0 rgba(246,244,241,.35), inset 0 -1px 1px rgba(246,244,241,.12), 0 8px 32px var(--sombra);
+    transition: background var(--t-tema) var(--ease), border-color var(--t-tema) var(--ease), box-shadow var(--t-hover) var(--ease), color var(--t-tema) var(--ease), --mx var(--t-hover) var(--ease), --my var(--t-hover) var(--ease);
+}
+html.claro .vidro{ box-shadow: inset 0 1.5px 0 rgba(246,244,241,1), inset 0 -1px 1px rgba(28,28,31,.04), 0 6px 24px var(--sombra); }
+.vidro::before{
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+    background: radial-gradient(120% 90% at var(--mx) var(--my), rgba(246,244,241,.26), transparent 55%);
+}
+html.claro .vidro::before{ background: radial-gradient(120% 90% at var(--mx) var(--my), rgba(246,244,241,.85), transparent 55%); }
+
+/* fundo com manchas: só rosa choque e verde-limão */
+.fundo{ position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+/* manchas desenhadas suaves com radial-gradient (sem filter) e movidas só por transform */
+.fundo i{ position: absolute; display: block; border-radius: 50%; will-change: transform; }
+.fundo .b1{ width: 64vw; height: 64vw; background: radial-gradient(closest-side, var(--rosa), rgba(255,46,147,0)); right: -22vw; top: -17vh; opacity: .32; }
+.fundo .b2{ width: 50vw; height: 50vw; background: radial-gradient(closest-side, var(--limao), rgba(198,255,61,0)); left: -18vw; top: 30vh; opacity: .28; }
+.fundo .b3{ width: 40vw; height: 40vw; background: radial-gradient(closest-side, var(--limao), rgba(198,255,61,0)); right: 1vw; bottom: -14vh; opacity: .25; }
+.fundo .b4{ width: 34vw; height: 34vw; background: radial-gradient(closest-side, var(--rosa), rgba(255,46,147,0)); left: 32vw; top: 2vh; opacity: .18; }
+html.claro .fundo .b1{ opacity: .3; }
+html.claro .fundo .b2, html.claro .fundo .b3{ opacity: .45; }
+
+/* barra de progresso: anda com translateX (o JS escreve), com um brilho redondo na ponta */
+.progresso{ position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 50; pointer-events: none; transform: translateX(-100%); background: linear-gradient(90deg,var(--rosa),var(--limao)); box-shadow: 0 0 12px rgba(255,46,147,.5); }
+.progresso::after{
+    content: ""; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+    background: var(--limao); box-shadow: 0 0 10px 3px rgba(198,255,61,.85), 0 0 26px 8px rgba(198,255,61,.45);
+}
+
+/* =========================================================
+   LIQUID GLASS (barras e botões) — inspirado no vidro do iOS 26
+   camadas: tinta translúcida + desfoque/saturação + refração (Chrome/Edge)
+   + borda especular em cima e embaixo + reflexo curvo + brilho que segue o mouse
+   ========================================================= */
+.lg{
+    /* tema escuro: vidro neutro (branco ~8% sobre uma base escura translúcida) */
+    --lg-tinta: rgba(52,52,58,.55);
+    --lg-borda: rgba(246,244,241,.2);
+    --lg-spec-topo: rgba(246,244,241,.55);
+    --lg-spec-base: rgba(246,244,241,.16);
+    --lg-reflexo: rgba(246,244,241,.16);
+    --lg-luz: rgba(246,244,241,.14);
+    --lg-sombra: rgba(28,28,31,.35);
+    position: relative; isolation: isolate;
+    background-color: var(--lg-tinta);
+    -webkit-backdrop-filter: blur(7px) saturate(170%);
+    backdrop-filter: blur(7px) saturate(170%);
+    border: 1px solid var(--lg-borda);
+    box-shadow:
+        inset 0 1px 0 var(--lg-spec-topo),          /* fio de luz na borda de cima */
+        inset 0 -1px 0 var(--lg-spec-base),         /* fio de luz na borda de baixo */
+        inset 0 10px 18px -12px var(--lg-spec-topo),/* volume: luz entrando pelo topo */
+        inset 0 -8px 14px -12px rgba(28,28,31,.25), /* volume: sombra interna embaixo */
+        0 8px 24px var(--lg-sombra);
+    transition: background-color var(--t-hover) var(--ease), border-color var(--t-tema) var(--ease), box-shadow var(--t-hover) var(--ease), color var(--t-hover) var(--ease), --mx var(--t-hover) var(--ease), --my var(--t-hover) var(--ease);
+}
+/* tema claro: vidro branco ~30% */
+html.claro .lg{
+    --lg-tinta: rgba(246,244,241,.32);
+    --lg-borda: rgba(246,244,241,.85);
+    --lg-spec-topo: rgba(255,255,255,.95);
+    --lg-spec-base: rgba(255,255,255,.55);
+    --lg-reflexo: rgba(255,255,255,.55);
+    --lg-luz: rgba(255,255,255,.4);
+    --lg-sombra: rgba(28,28,31,.12);
+}
+/* reflexo curvo no topo + brilho sutil que segue o mouse (1.1s) */
+.lg::before{
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+    background:
+        radial-gradient(130% 80% at 50% -30%, var(--lg-reflexo) 0 42%, transparent 62%),
+        radial-gradient(90% 120% at var(--mx) var(--my), var(--lg-luz), transparent 60%);
+}
+/* vidro tingido de verde-limão (botões principais) */
+.lg.principal, html.claro .lg.principal{
+    --lg-tinta: rgba(198,255,61,.84);
+    --lg-borda: rgba(230,255,170,.75);
+    --lg-reflexo: rgba(255,255,255,.4);
+    --lg-luz: rgba(255,255,255,.3);
+    --lg-sombra: rgba(120,160,20,.3);
+    color: var(--preto);
+}
+/* refração de verdade (lente nas bordas) no Chrome/Edge: só no menu e no botão de tema (é um efeito caro) */
+html.refrata .nav-bar.lg, html.refrata .theme.lg{
+    -webkit-backdrop-filter: url(#lgf) blur(8px) saturate(180%) brightness(1.08);
+    backdrop-filter: url(#lgf) blur(8px) saturate(180%) brightness(1.08);
+}
+/* o footer é sempre escuro: o vidro de lá usa sempre a versão escura */
+.rodape .lg:not(.principal), html.claro .rodape .lg:not(.principal){
+    --lg-tinta: rgba(58,58,64,.42); --lg-borda: rgba(246,244,241,.2); --lg-spec-topo: rgba(246,244,241,.5);
+    --lg-spec-base: rgba(246,244,241,.14); --lg-reflexo: rgba(246,244,241,.14); --lg-luz: rgba(246,244,241,.12); --lg-sombra: rgba(0,0,0,.3);
+}
+/* clique: o vidro "aperta" (achatamento elástico) e volta suave */
+.apertar{ animation: apertar .75s var(--ease); }
+@keyframes apertar{ 0%{ scale: 1 1; } 22%{ scale: 1.04 .94; } 55%{ scale: .99 1.02; } 100%{ scale: 1 1; } }
+
+/* KAWS · preenchimento que sobe de baixo para cima no hover dos botões */
+.preenche{
+    position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    background: rgba(198,255,61,.85);                 /* botões de vidro: enche de limão */
+    transform: translate3d(0, 101%, 0);
+    transition: transform var(--t-hover) var(--ease);
+}
+.botao.principal .preenche{ background: rgba(255,46,147,.8); }  /* botões limão: enche de rosa */
+.botao:focus-visible .preenche{ transform: none; }
+/* efeitos de hover só onde existe mouse: no celular eles ficariam "presos" depois do toque */
+@media (hover: hover){
+    .botao:hover .preenche{ transform: none; }
+    .botao:not(.principal):hover{ color: var(--preto); }
+}
+
+/* KAWS · granulação de filme por cima de tudo, bem sutil */
+.grao{
+    position: fixed; inset: -120px; z-index: 9997; pointer-events: none;
+    background-image: url("imagens/grain.png"); background-size: 128px 128px;
+    opacity: .06; animation: grao 6s steps(6) infinite; /* só transform, 1 troca por segundo */
+    will-change: transform;
+}
+html.claro .grao{ opacity: .07; }
+@keyframes grao{
+    0%{ transform: translate3d(0,0,0); } 20%{ transform: translate3d(-24px,10px,0); } 40%{ transform: translate3d(14px,-18px,0); }
+    60%{ transform: translate3d(-8px,22px,0); } 80%{ transform: translate3d(20px,6px,0); } 100%{ transform: translate3d(0,0,0); }
+}
+
+/* KAWS · cursor em anel que segue o mouse e cresce sobre links (criado pelo scrpit.js) */
+.cursor{ position: fixed; top: 0; left: 0; z-index: 9998; pointer-events: none; width: 0; height: 0; opacity: 0; mix-blend-mode: difference; transition: opacity .6s var(--ease); }
+.cursor.ligado{ opacity: 1; }
+.cursor__anel{
+    position: absolute; top: 0; left: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+    border: 1.5px solid var(--offwhite); border-radius: 50%;
+    transition: width var(--t-hover) var(--ease), height var(--t-hover) var(--ease), margin var(--t-hover) var(--ease), background-color var(--t-hover) var(--ease);
+}
+.cursor.grande .cursor__anel{ width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(246,244,241,.9); }
+.cursor__rotulo{
+    position: absolute; top: 0; left: 0; transform: translate(-50%,-50%) scale(.7);
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--preto); white-space: nowrap;
+    opacity: 0; transition: opacity .6s var(--ease), transform var(--t-hover) var(--ease);
+}
+.cursor.grande .cursor__rotulo{ opacity: 1; transform: translate(-50%,-50%) scale(1); }
+
+/* KAWS · títulos surgem de trás de uma máscara, linha por linha (clip-path que abre de baixo para cima) */
+.linha{ display: block; font: inherit; }
+.linha-in{ display: block; font: inherit; }
+html.anima .linha-in{ clip-path: inset(100% 0 -10% 0); transition: clip-path 1.8s var(--ease-entrada); transition-delay: var(--dl, 0s); }
+html.anima :is(.in-view, .entrou) .linha-in{ clip-path: inset(-10% 0 -10% 0); }
+
+/* =========================================================
+   TELA DE CARREGAMENTO (recriada do projeto KAWS)
+   cortina com linha de scan, título grande, status, contador 00/100 e barra;
+   sai subindo (translate) em 1.05s
+   ========================================================= */
+/* segurança só com CSS: se o JS falhar, a rolagem destrava e a cortina some sozinha em 6s */
+html.carregando, html.carregando body{ overflow: hidden; animation: destravar 0s 6s forwards; }
+@keyframes destravar{ to{ overflow: auto; } }
+.loader{
+    position: fixed; inset: 0; z-index: 10000;
+    display: grid; place-items: center;
+    padding: max(24px, env(safe-area-inset-top)) max(4vw, 20px) max(24px, env(safe-area-inset-bottom));
+    background: var(--fundo); color: var(--texto);
+    transition: transform 1.05s var(--ease-entrada);
+    will-change: transform;
+    animation: loader-some 0s 6s forwards;
+}
+.loader.is-done{ transform: translate3d(0, -101%, 0); }
+.loader[hidden]{ display: none; }
+@keyframes loader-some{ to{ visibility: hidden; } }
+.loader__scan{
+    position: absolute; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(198,255,61,.7), transparent);
+    animation: scan 2.2s var(--ease) infinite;
+}
+html.claro .loader__scan{ background: linear-gradient(90deg, transparent, rgba(255,46,147,.6), transparent); }
+@keyframes scan{
+    0%{ top: 8%; opacity: 0; } 15%{ opacity: 1; } 85%{ opacity: 1; } 100%{ top: 92%; opacity: 0; }
+}
+.loader__inner{ width: min(760px, 100%); transition: opacity .5s var(--ease); }
+.loader.is-done .loader__inner{ opacity: 0; }
+.mono{ font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
+.loader__kicker{ color: var(--suave); }
+.loader__kicker .xx{ color: var(--rosa); }
+.loader__title{
+    font-family: 'Archivo Black', 'Poppins', sans-serif; font-weight: 400;
+    margin: clamp(18px, 3vw, 30px) 0 clamp(28px, 4vw, 44px);
+    font-size: clamp(2.2rem, 9vw, 5.2rem); line-height: .9; letter-spacing: -.035em; text-transform: uppercase;
+}
+.loader__title em{ font: inherit; font-style: normal; color: var(--suave); }
+.loader__foot{ display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.loader__status{ color: var(--suave); }
+.loader__count{ color: var(--texto); font-size: 12px; }
+.loader__count .dim{ color: var(--suave); }
+.loader__bar{ margin-top: 14px; height: 2px; background: var(--borda); overflow: hidden; border-radius: 2px; }
+html.claro .loader__bar{ background: rgba(28,28,31,.1); }
+.loader__bar span{ display: block; height: 100%; width: 0%; background: var(--limao); transition: width .28s linear; }
+html.claro .loader__bar span{ background: var(--rosa); }
+
+/* =========================================================
+   RIPPLE (onda ao clicar) + afundar
+   ========================================================= */
+.ripple-alvo{ position: relative; overflow: hidden; isolation: isolate; }
+.ripple{
+    position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; /* atrás do texto, na frente do fundo */
+    width: var(--tam); height: var(--tam); left: var(--x); top: var(--y);
+    margin: calc(var(--tam) / -2) 0 0 calc(var(--tam) / -2);
+    background: rgba(198,255,61,.45);             /* limão sobre vidro/escuro */
+    transform: scale(0); opacity: 1;
+    animation: onda .9s var(--ease) forwards;
+}
+.ripple.rosa{ background: rgba(255,46,147,.45); } /* rosa sobre botões verde-limão */
+.afundar{ animation: afundar .6s var(--ease); }
+@keyframes onda{ to{ transform: scale(1); opacity: 0; } }
+/* usa a propriedade "scale" para não brigar com os transforms das animações de entrada */
+@keyframes afundar{ 0%{ scale: 1; } 18%{ scale: .96; } 100%{ scale: 1; } }
+
+/* =========================================================
+   HEADER: nome centralizado + menu de vidro líquido embaixo
+   ========================================================= */
+header{
+    position: sticky; top: 0; z-index: 40;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    padding: 22px max(4vw,16px) 16px;
+    transition: padding .7s var(--ease), gap .7s var(--ease);
+}
+header::before{ content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(var(--fundo) 55%, transparent); opacity: 0; transition: opacity .7s var(--ease), background var(--t-tema) var(--ease); }
+header.rolou{ padding-block: 10px 10px; gap: 8px; }
+header.rolou::before{ opacity: .96; }
+.topo{ width: 100%; max-width: var(--largura); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+.marca{
+    font-family: 'Archivo Black', 'Poppins', sans-serif; font-weight: 400; text-decoration: none; color: var(--texto);
+    font-size: clamp(22px, 3vw, 36px); letter-spacing: -.02em; line-height: 1; white-space: nowrap;
+    display: inline-flex; align-items: center; min-height: 44px; /* área de toque confortável */
+    transition: font-size .7s var(--ease), color var(--t-tema) var(--ease);
+}
+header.rolou .marca{ font-size: clamp(18px, 2vw, 25px); }
+
+/* uma única pílula de vidro com os quatro links */
+.nav-bar{ display: flex; flex-wrap: nowrap; justify-content: center; gap: 4px; padding: 4px 10px; border-radius: 999px; max-width: 100%; }
+.nav-bar a{
+    position: relative; text-decoration: none; color: var(--texto); border-radius: 999px;
+    font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; font-weight: 500; white-space: nowrap;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; /* área de toque de 44px */
+    transition: color var(--t-hover) var(--ease);
+}
+/* sublinhado verde-limão que cresce da esquerda para a direita */
+.nav-bar a::after{
+    content: ""; position: absolute; left: 12px; right: 12px; bottom: 8px; height: 2px; border-radius: 2px;
+    background: var(--limao); transform: scaleX(0); transform-origin: left; transition: transform var(--t-hover) var(--ease);
+}
+.nav-bar a:hover::after, .nav-bar a.ativo::after{ transform: scaleX(1); }
+.nav-bar a:hover{ color: var(--limao); }
+html.claro .nav-bar a:hover{ color: var(--texto); }
+/* no claro o limão ganha um contorno fino para aparecer no off-white */
+html.claro .nav-bar a::after{ height: 3px; box-shadow: 0 0 0 .5px rgba(28,28,31,.35); }
+
+/* botão de tema: lua no claro, sol no escuro */
+header .theme{
+    justify-self: end; position: relative; width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center; cursor: pointer; padding: 0; color: var(--texto);
+}
+header .theme svg{
+    grid-area: 1 / 1; width: 22px; height: 22px; position: relative; z-index: 1;
+    fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+header .theme .icone-sol{ opacity: 1; transform: rotate(0deg) scale(1); }
+header .theme .icone-lua{ opacity: 0; transform: rotate(-90deg) scale(.6); }
+html.claro header .theme .icone-sol{ opacity: 0; transform: rotate(90deg) scale(.6); }
+html.claro header .theme .icone-lua{ opacity: 1; transform: rotate(0deg) scale(1); }
+
+/* =========================================================
+   INÍCIO
+   ========================================================= */
+main{ max-width: var(--largura); margin: 0 auto; padding: 0 max(4vw,16px); }
+section{ padding-block: clamp(64px,9vw,120px); }
+.inicio1{
+    display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 48px; align-items: center;
+    min-height: calc(100svh - 150px); padding-top: 24px;
+}
+.inicio2{ display: flex; flex-direction: column; align-items: flex-start; }
+.selo{ display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; padding: 8px 16px 8px 12px; border-radius: 50px; }
+.ponto{ width: 9px; height: 9px; border-radius: 50%; background: var(--rosa); box-shadow: 0 0 0 0 rgba(255,46,147,.6); animation: pulso 2s infinite; }
+.titulo1{
+    font-family: 'Archivo Black', 'Poppins', sans-serif; font-weight: 400;
+    font-size: clamp(56px, 10vw, 128px); line-height: .95; letter-spacing: -.03em; margin: 18px 0 0; /* "pva." curto: tipografia de destaque, fluida */
+}
+.paragrafo1{ color: var(--suave); font-size: clamp(18px,1.6vw,21px); line-height: 1.6; max-width: 34em; margin: 22px 0 0; }
+.paragrafo1 b{ color: var(--texto); }
+
+.botoes{ display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.botoes.centro{ justify-content: center; }
+/* botões: o material vem do .lg (vidro líquido); aqui só forma e texto */
+.botao{
+    position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 50px;
+    text-decoration: none; font-weight: 600; font-size: 16px; overflow: hidden; color: var(--texto);
+}
+.botao.principal{ color: var(--preto); }
+.seta{ transition: transform var(--t-hover) var(--ease); }
+@media (hover: hover){ .botao:hover .seta{ transform: translateX(5px); } }
+/* brilho que passa pelos botões (só transform) */
+.brilho::after{
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none;
+    background: linear-gradient(110deg, transparent 0%, rgba(246,244,241,.6) 50%, transparent 100%);
+    transform: translateX(-120%); animation: varrer 6s cubic-bezier(.45,0,.55,1) 2s infinite;
+}
+
+.icones{ display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.icones .icone{
+    width: 44px; height: 44px; object-fit: contain; padding: 8px; border-radius: 14px;
+    background: var(--vidro); border: 1px solid var(--borda);
+    transition: filter var(--t-hover) var(--ease), background var(--t-hover) var(--ease), box-shadow var(--t-hover) var(--ease), border-color var(--t-tema) var(--ease);
+}
+@media (hover: hover){ .icones .icone:hover{ filter: drop-shadow(0 6px 10px rgba(198,255,61,.45)); background: rgba(198,255,61,.15); } }
+html.claro .icones .icone{ box-shadow: 0 4px 14px rgba(28,28,31,.08); }
+/* GitHub em SVG inline: segue a cor do texto (preto claro no claro, off-white no escuro) */
+.icones .icone-svg{ display: grid; place-items: center; color: var(--texto); }
+.icones .icone-svg svg{ width: 100%; height: 100%; fill: currentColor; }
+@media (hover: hover){ html.claro .icones .icone:hover{ background: var(--offwhite); box-shadow: 0 8px 20px rgba(255,46,147,.22); } }
+
+.foto-wrap{ position: relative; justify-self: center; width: min(100%, 420px); aspect-ratio: 1; }
+.anel{
+    position: absolute; inset: -14px; border-radius: 50%;
+    background: conic-gradient(var(--rosa), var(--limao), var(--rosa));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+    animation: anel 8s linear infinite; will-change: transform;
+}
+/* brilho rosa do anel, numa camada parada */
+.foto-wrap::before{ content: ""; position: absolute; inset: -14px; border-radius: 50%; box-shadow: 0 0 22px 2px rgba(255,46,147,.4); pointer-events: none; }
+
+/* faixa limão inclinada, de borda a borda, rolando sem parar (igual nos dois temas) */
+.faixa{
+    width: 110vw; margin-left: calc(50% - 55vw); /* 5vw a mais de cada lado: a inclinação nunca deixa canto vazio */
+    background: var(--limao); color: var(--preto); overflow: hidden; padding: 16px 0;
+    transform: rotate(-1.5deg);
+    box-shadow: 0 10px 40px rgba(198,255,61,.3);
+}
+/* o movimento é feito pelo scrpit.js (requestAnimationFrame), então roda mesmo com "reduzir movimento" ligado */
+.faixa-trilho{ display: flex; width: max-content; will-change: transform; }
+.faixa span{ font-family: 'Archivo Black', sans-serif; font-size: clamp(20px,2.6vw,30px); padding: 0 22px; white-space: nowrap; display: flex; align-items: center; gap: 44px; color: var(--preto); }
+.faixa span::after{ content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--preto); }
+
+/* =========================================================
+   TÍTULOS DE SEÇÃO (padrão único)
+   ========================================================= */
+.secao-titulo{
+    font-family: 'Archivo Black', 'Poppins', sans-serif; font-weight: 400;
+    font-size: clamp(34px, 5vw, 56px); letter-spacing: -.02em; line-height: 1.05;
+    text-align: center; margin: 0 0 48px;
+}
+.secao-titulo::after{ content: ""; display: block; width: 64px; height: 6px; border-radius: 6px; margin: 16px auto 0; background: linear-gradient(90deg,var(--rosa),var(--limao)); }
+
+/* =========================================================
+   SOBRE MIM
+   ========================================================= */
+.sobre-mim{ display: flex; flex-direction: column; align-items: stretch; }
+.intro{
+    border-radius: var(--raio); padding: clamp(24px,4vw,50px);
+    display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 40px; align-items: center;
+}
+.intro-txt h2{ font-size: clamp(24px,2.6vw,32px); margin: 0 0 14px; line-height: 1.15; }
+.intro-txt p{ color: var(--suave); line-height: 1.7; margin: 0 0 12px; }
+.intro-txt b{ color: var(--texto); }
+
+/* tags: só a paleta, alternando rosa, limão e preto claro */
+.tags{ display: flex; padding-top: 18px; gap: 10px; flex-wrap: wrap; }
+.tag{
+    padding: 6px 14px; border-radius: 20px; font-size: 14px; font-weight: 600; cursor: default;
+    background: var(--preto-2); color: var(--offwhite); border: 1px solid rgba(246,244,241,.14);
+    transition: box-shadow var(--t-hover) var(--ease), filter var(--t-hover) var(--ease);
+}
+.tag:nth-child(3n+1){ background: var(--rosa); color: var(--preto); border-color: transparent; }
+.tag:nth-child(3n+2){ background: var(--limao); color: var(--preto); border-color: transparent; }
+@media (hover: hover){ .tag:hover{ box-shadow: 0 8px 18px rgba(28,28,31,.25); filter: brightness(1.06); } }
+
+
+/* =========================================================
+   PROJETOS (cards que sobem)
+   ========================================================= */
+.card_contanier{ display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; max-width: var(--largura); margin: 0 auto; }
+/* cards idênticos: mesma caixa de imagem e de texto, botões sempre colados embaixo */
+.card_article{ position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--raio); color: inherit; }
+.card_midia{ position: relative; overflow: hidden; aspect-ratio: 1/1; border-radius: var(--raio); background: var(--preto-2); }
+.card_img{
+    display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center;
+    transition: filter var(--t-hover) var(--ease); /* parallax: style.translate escrito pelo JS */
+}
+html.anima .card_img{ scale: 1.14; } /* folga para o parallax não mostrar borda */
+.card_article:hover .card_img{ filter: saturate(1.15) brightness(1.04); }
+.card_data{
+    width: calc(100% - 28px); padding: 1.15rem 1.3rem; border-radius: 20px;
+    position: absolute; bottom: 14px; left: 0; right: 0; margin-inline: auto; z-index: 1;
+    display: flex; flex-direction: column;
+    transform: translateY(calc(100% + 40px)); /* escondido abaixo do card até passar o mouse */
+    background: rgba(28,28,31,.66); color: var(--offwhite);
+    transition: opacity 1.6s var(--ease) 1.6s, background var(--t-tema) var(--ease), color var(--t-tema) var(--ease);
+}
+html.claro .card_data{ background: rgba(246,244,241,.82); color: var(--preto); }
+/* cada linha tem altura fixa: tecnologias e título em 1 linha, descrição em 3 */
+.card_descricao{ display: block; font-size: 12px; line-height: 1.5; color: var(--limao); font-weight: 600; margin-bottom: .35rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.claro .card_descricao{ color: var(--rosa); }
+.card_titulo{ font-size: 22px; line-height: 1.25; font-weight: 700; margin: 0 0 .4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card_texto{
+    font-size: 14px; line-height: 1.5; margin: 0 0 .8rem; opacity: .85;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+    height: 4.5em; /* sempre 3 linhas de altura, mesmo se o texto for menor */
+}
+/* rodapé do card: "Ver site" (principal, limão) + "GitHub" (vidro), sempre colados embaixo */
+.card_acoes{ margin-top: auto; display: flex; gap: 8px; flex-wrap: nowrap; }
+.botao.mini{ flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 14px; font-size: 14px; justify-content: center; white-space: nowrap; }
+.icone-gh{ width: 16px; height: 16px; flex: none; fill: currentColor; }
+/* site ainda não publicado: aparência desativada, sem clique */
+.botao.desativado{ opacity: .55; pointer-events: none; cursor: default; border-style: dashed; }
+.card_article:hover .card_data{ animation: show-data 1.6s var(--ease) forwards; opacity: 1; transition: opacity .8s var(--ease); }
+.card_article:not(:hover) .card_data{ animation: remove-data 1.6s var(--ease) forwards; }
+
+/* =========================================================
+   CURRÍCULO
+   ========================================================= */
+.linha-tempo{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--gap); }
+.item{ border-radius: var(--raio); padding: 26px 28px; }
+.item h3{ font-size: 19px; margin: 8px 0 6px; line-height: 1.3; }
+.item p{ margin: 0; color: var(--suave); }
+.quando{ display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 50px; background: rgba(246,244,241,.1); }
+.quando.agora{ background: var(--limao); color: var(--preto); }
+html.claro .quando{ background: rgba(28,28,31,.06); }
+html.claro .quando.agora{ background: var(--limao); }
+.barras{ display: grid; gap: 8px; margin-top: 14px; }
+.barras i{ display: block; height: 10px; border-radius: 9px; background: rgba(246,244,241,.12); overflow: hidden; }
+html.claro .barras i{ background: rgba(28,28,31,.08); }
+.barras i::after{ content: ""; display: block; height: 100%; width: var(--v); border-radius: 9px; background: var(--c); transform-origin: left; transform: scaleX(0); transition: transform 2.2s var(--ease) .4s; }
+.item.in-view .barras i::after, .item.entrou .barras i::after{ transform: scaleX(1); }
+.curriculo .botoes{ margin-top: 40px; }
+
+/* hover comum dos blocos de vidro (só sombra, devagar) */
+.intro:hover, .item:hover{ box-shadow: 0 24px 60px rgba(255,46,147,.2), 0 8px 24px rgba(198,255,61,.14), inset 0 1.5px 0 rgba(246,244,241,.35); }
+html.claro .intro:hover, html.claro .item:hover{ box-shadow: 0 20px 50px rgba(255,46,147,.18), 0 6px 20px rgba(198,255,61,.25), inset 0 1.5px 0 rgba(246,244,241,1); }
+
+/* =========================================================
+   RODAPÉ (bloco escuro, igual nos dois temas)
+   ========================================================= */
+.rodape{
+    position: relative; overflow: hidden;
+    margin-top: clamp(32px,5vw,64px);
+    background: var(--preto); color: var(--offwhite);
+    border-radius: clamp(28px,4vw,48px) clamp(28px,4vw,48px) 0 0;
+    padding: clamp(32px,4vw,48px) max(4vw,16px) 0;
+}
+html:not(.claro) .rodape{ background: var(--preto-2); }
+.rodape-conteudo{ position: relative; z-index: 1; max-width: var(--largura); margin: 0 auto; }
+.rodape-topo{ display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 32px; align-items: start; }
+.rodape-titulo{
+    font-family: 'Archivo Black', 'Poppins', sans-serif; font-weight: 400; color: var(--limao);
+    font-size: clamp(28px, 3.4vw, 44px); line-height: 1.02; letter-spacing: -.02em; margin: 0;
+    white-space: nowrap; /* sempre em duas linhas (a quebra vem do <br>) */
+}
+.rodape-local{ margin: 12px 0 0; color: rgba(246,244,241,.7); font-size: 14px; }
+.rodape-sociais{ display: flex; gap: 10px; margin-top: 16px; }
+.social{ width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--offwhite); }
+.social svg{ width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rodape .social.lg:hover{ color: var(--rosa); --lg-borda: rgba(255,46,147,.7); --lg-tinta: rgba(255,46,147,.14); }
+
+.rodape-colunas{ display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+.rodape-colunas h3{ margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--rosa); }
+.rodape-colunas ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rodape-colunas a{
+    position: relative; text-decoration: none; color: var(--offwhite); font-size: 15px;
+    transition: color var(--t-hover) var(--ease);
+}
+.rodape-colunas a::after{
+    content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px;
+    background: var(--limao); transform: scaleX(0); transform-origin: left; transition: transform var(--t-hover) var(--ease);
+}
+.rodape-colunas a:hover{ color: var(--limao); }
+.rodape-colunas a:hover::after{ transform: scaleX(1); }
+
+.rodape-linha{ height: 1px; background: var(--rosa); opacity: .7; margin: 28px 0 14px; }
+.rodape-base{ display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rodape-nome{ font-family: 'Archivo Black', 'Poppins', sans-serif; font-weight: 400; font-size: clamp(17px,1.8vw,21px); letter-spacing: -.01em; }
+.rodape .botao.principal{ min-height: 44px; padding: 0 22px; font-size: 14px; }
+/* voltar ao topo: setinha sobe um pouco no hover */
+.seta-cima{ width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--t-hover) var(--ease); }
+@media (hover: hover){ .voltar-topo:hover .seta-cima{ transform: translateY(-3px); } }
+
+/* marca d'água gigante, cortada pela borda de baixo (uns 75% das letras aparecem) */
+.rodape-marca{
+    font-family: 'Archivo Black', sans-serif; color: rgba(246,244,241,.06);
+    font-size: clamp(90px, 20vw, 280px); line-height: .78; letter-spacing: -.04em;
+    text-align: center; white-space: nowrap; user-select: none; pointer-events: none;
+    height: .6em; overflow: hidden; margin: 4px 0 0;
+}
+
+/* =========================================================
+   ANIMAÇÕES DE ENTRADA (usadas pelo scrpit.js)
+   ========================================================= */
+/* fade lento com leve subida (só opacity + transform); --d (atraso) é escalonado pelo scrpit.js */
+html.anima .anim-fade-up, html.anima .anim-fade-left, html.anima .anim-fade-right{
+    opacity: 0;
+    will-change: opacity, transform; /* camada pronta antes de entrar; sai junto com a classe quando a entrada termina */
+    transition: opacity var(--t-entrada) var(--ease-entrada), transform var(--t-entrada) var(--ease-entrada), background var(--t-tema) var(--ease), border-color var(--t-tema) var(--ease), box-shadow var(--t-hover) var(--ease), --mx var(--t-hover) var(--ease), --my var(--t-hover) var(--ease);
+    transition-delay: var(--d,0s), var(--d,0s), 0s, 0s, 0s, 0s, 0s;
+}
+html.anima .anim-fade-up{ transform: translateY(30px); }
+html.anima .anim-fade-left{ transform: translate(-16px, 30px); }
+html.anima .anim-fade-right{ transform: translate(16px, 30px); }
+html.anima .in-view{ opacity: 1 !important; transform: none !important; }
+/* currículo: itens entram alternando da esquerda e da direita */
+html.anima .item.anim-fade-left{ transform: translate(-70px, 20px); }
+html.anima .item.anim-fade-right{ transform: translate(70px, 20px); }
+
+/* moldura das fotos redondas: a imagem anda dentro dela (parallax) sem sair do círculo */
+.foto-clip{ display: block; overflow: hidden; border-radius: 50%; width: 100%; height: 100%; }
+.foto-clip > img{ display: block; width: 100%; height: 100%; object-fit: cover; } /* parallax: style.translate escrito pelo JS */
+.foto-wrap > .foto-clip{ position: relative; }
+.intro > .foto-clip{ aspect-ratio: 1; height: auto; }
+@media (max-width: 800px){ .intro > .foto-clip{ width: min(60%, 240px); justify-self: center; order: -1; } }
+html.anima .foto-clip > img{ scale: 1.12; }
+
+@keyframes pulso{ 70%{ box-shadow: 0 0 0 10px rgba(255,46,147,0); } 100%{ box-shadow: 0 0 0 0 rgba(255,46,147,0); } }
+@keyframes varrer{ 0%{ transform: translateX(-120%); } 60%,100%{ transform: translateX(260%); } }
+@keyframes anel{ to{ transform: rotate(360deg); } }
+@keyframes show-data{ 0%{ transform: translateY(calc(100% + 40px)); } 50%{ transform: translateY(-1.5rem); } 100%{ transform: translateY(0); } }
+@keyframes remove-data{ 0%{ transform: translateY(0); } 50%{ transform: translateY(-1.5rem); } 100%{ transform: translateY(calc(100% + 40px)); } }
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+@media (max-width: 1000px){
+    .card_contanier{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+    /* com 2 colunas, o 3º card fica sozinho: centralizado, com o mesmo tamanho dos outros */
+    .card_contanier > :last-child:nth-child(odd){ grid-column: 1 / -1; justify-self: center; width: calc((100% - 28px) / 2); }
+    .rodape-topo{ grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 800px){
+    .inicio1{ grid-template-columns: minmax(0,1fr); min-height: 0; gap: 40px; }
+    .foto-wrap{ order: -1; width: min(70%, 300px); }
+    .intro{ grid-template-columns: minmax(0,1fr); }
+    .linha-tempo{ grid-template-columns: minmax(0,1fr); }
+}
+/* em telas de toque (sem hover) e no celular, os cards mostram o texto direto, embaixo da imagem;
+   o número de colunas continua seguindo a largura (3 / 2 / 1) */
+@media (hover: none), (max-width: 600px){
+    .card_contanier{ row-gap: var(--gap); }
+    .card_article{ overflow: visible; }
+    .card_data, .card_article:hover .card_data, .card_article:not(:hover) .card_data{ position: relative; bottom: auto; width: auto; margin: -60px 16px 0; animation: none; transform: none; flex: 1; }
+    .card_midia{ aspect-ratio: 16/10; }
+    /* em 16:10 o banner quase não é cortado: centralizado mostra o logo e o assunto inteiros */
+    .card_img{ object-position: center !important; }
+}
+/* links do footer com área de toque de 44px em telas de toque, tablets e celular */
+@media (pointer: coarse), (max-width: 1000px){
+    .rodape-colunas ul{ gap: 0; }
+    .rodape-colunas a{ display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+    .rodape-colunas a::after{ bottom: 9px; }
+}
+@media (max-width: 600px){
+    .card_contanier{ grid-template-columns: minmax(0,1fr); }
+    .card_contanier > :last-child:nth-child(odd){ grid-column: auto; justify-self: stretch; width: auto; }
+    .nav-bar{ gap: 0; padding: 3px 6px; }
+    .nav-bar a{ font-size: 13px; padding: 0 9px; }
+    .nav-bar a::after{ left: 9px; right: 9px; }
+    .marca{ font-size: 21px; }
+    .rodape-colunas{ grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 20px; }
+    .rodape-base{ flex-direction: column; align-items: flex-start; }
+}
+/* celular: ao rolar, o fundo do header fica mais firme (o texto da página não aparece atrás do nome) */
+@media (max-width: 600px){
+    header::before{ background: linear-gradient(var(--fundo) 78%, transparent); }
+    header.rolou{ padding-top: 8px; }
+}
+/* celular deitado (tela baixa): nome, menu e tema numa linha só, para o header não ocupar meia tela */
+@media (orientation: landscape) and (max-height: 520px){
+    html{ scroll-padding-top: 84px; }
+    header, header.rolou{ flex-direction: row; justify-content: space-between; gap: 12px; padding: 8px max(4vw, 16px); }
+    .topo{ display: contents; }
+    .topo > span{ display: none; }
+    .marca, header.rolou .marca{ font-size: 19px; order: 0; }
+    .nav-bar{ order: 1; }
+    header .theme{ order: 2; flex: none; }
+    .inicio1{ min-height: 0; padding-top: 12px; }
+}
+/* celulares bem estreitos (360px): menu e espaçamentos um pouco mais justos */
+@media (max-width: 380px){
+    .nav-bar a{ font-size: 12.5px; padding: 0 7px; }
+    .nav-bar a::after{ left: 7px; right: 7px; }
+    .selo{ font-size: 13px; }
+    .botoes .botao{ flex: 1 1 auto; justify-content: center; }
+}
+/* As animações rodam sempre, mesmo com "reduzir movimento" ligado no sistema (escolha do Pedro). */
