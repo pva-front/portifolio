@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Ícone simplificado da logo PVA: o "A" (traço claro, traço rosa e triângulo limão) num quadrado escuro.
+       A palavra inteira fica ilegível em 16-32px, então o ícone usa só a letra mais marcante. -->
+  <rect width="64" height="64" rx="14" fill="#1c1c1f"/>
+  <g transform="translate(5.5 21.2) scale(0.0905)">
+    <!-- coordenadas do "A" na logo original (x 1248-1832, y 228-468), deslocadas para a origem -->
+    <g transform="translate(-1248 -228)">
+      <path fill="#f6f4f1" d="M1248 468 L1500 228 L1548 228 L1566 268 Q1546 280 1525 293 L1345 468 Z"/>
+      <path fill="#ff2e93" d="M1522 228 L1574 228 L1832 468 L1736 468 L1538 280 Z"/>
+      <path fill="#c6ff3d" d="M1540 330 L1688 468 L1666 468 L1629 433 L1510 433 L1474 468 L1400 468 Z"/>
+    </g>
+  </g>
+</svg>

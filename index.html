@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>pva.</title>
+    <!-- ícones (logo PVA) e cor da barra do navegador no celular -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="icones/icone-16.png" sizes="16x16" type="image/png">
+    <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#f6f4f1" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1c1c1f" media="(prefers-color-scheme: dark)">
     <!-- aplica o tema salvo antes de desenhar a página (evita piscar) -->
     <script>try { if (localStorage.getItem("tema") === "escuro") document.documentElement.classList.remove("claro"); } catch (e) {}
     /* liga as animações de entrada antes do primeiro desenho, para o conteúdo começar invisível;
@@ -44,7 +52,8 @@
 
     <header>
         <div class="topo">
-            <span aria-hidden="true"></span>
+            <!-- logo PVA (as partes claras seguem a cor do texto do tema) -->
+            <a href="#inicio" class="logo-pva" aria-label="Pedro Viana Alves — voltar ao início"><svg viewBox="300 210 1550 275" aria-hidden="true"><path fill="currentColor" d="M472 323 L926 323 Q950 340 946 352 Q936 372 908 375 L523 375 L425 468 L318 468 Z"/><path fill="currentColor" d="M944 302 L1050 302 L1162 408 L1354 227 L1446 227 L1210 456 Q1160 486 1110 456 Z"/><path fill="currentColor" d="M1248 468 L1500 228 L1548 228 L1566 268 Q1546 280 1525 293 L1345 468 Z"/><path fill="#ff2e93" d="M363 225 L922 225 Q972 225 1008 258 L1052 302 L945 302 Q912 274 872 273 L432 273 Q418 273 409 265 Z"/><path fill="#ff2e93" d="M1522 228 L1574 228 L1832 468 L1736 468 L1538 280 Z"/><path fill="#c6ff3d" d="M1540 330 L1688 468 L1666 468 L1629 433 L1510 433 L1474 468 L1400 468 Z"/></svg></a>
             <a href="#inicio" class="marca">Pedro Viana Alves</a>
             <button class="theme lg" type="button" aria-label="Mudar para o tema escuro">
                 <!-- lua: aparece no tema claro -->
@@ -225,7 +234,7 @@
             <div class="rodape-linha" aria-hidden="true"></div>
 
             <div class="rodape-base">
-                <span class="rodape-nome">Pedro Viana Alves</span>
+                <span class="rodape-marca-nome"><svg class="logo-pva-rodape" viewBox="300 210 1550 275" aria-hidden="true"><path fill="currentColor" d="M472 323 L926 323 Q950 340 946 352 Q936 372 908 375 L523 375 L425 468 L318 468 Z"/><path fill="currentColor" d="M944 302 L1050 302 L1162 408 L1354 227 L1446 227 L1210 456 Q1160 486 1110 456 Z"/><path fill="currentColor" d="M1248 468 L1500 228 L1548 228 L1566 268 Q1546 280 1525 293 L1345 468 Z"/><path fill="#ff2e93" d="M363 225 L922 225 Q972 225 1008 258 L1052 302 L945 302 Q912 274 872 273 L432 273 Q418 273 409 265 Z"/><path fill="#ff2e93" d="M1522 228 L1574 228 L1832 468 L1736 468 L1538 280 Z"/><path fill="#c6ff3d" d="M1540 330 L1688 468 L1666 468 L1629 433 L1510 433 L1474 468 L1400 468 Z"/></svg><span class="rodape-nome">Pedro Viana Alves</span></span>
                 <a class="botao principal lg brilho voltar-topo" href="#inicio">Voltar ao topo
                     <svg class="seta-cima" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
                 </a>

@@ -295,6 +295,16 @@ header.rolou::before{ opacity: .96; }
 }
 header.rolou .marca{ font-size: clamp(18px, 2vw, 25px); }
 
+/* logo PVA (SVG no HTML): as partes claras usam currentColor e seguem o tema */
+.logo-pva{
+    justify-self: start; display: inline-flex; align-items: center; min-height: 44px;
+    color: var(--texto); text-decoration: none; border-radius: 8px;
+    transition: color var(--t-hover) var(--ease);
+}
+.logo-pva svg{ display: block; height: 30px; width: auto; transition: height .7s var(--ease); }
+header.rolou .logo-pva svg{ height: 24px; }
+@media (hover: hover){ .logo-pva:hover{ color: var(--suave); } } /* só cor, nada cresce */
+
 /* uma única pílula de vidro com os quatro links */
 .nav-bar{ display: flex; flex-wrap: nowrap; justify-content: center; gap: 4px; padding: 4px 10px; border-radius: 999px; max-width: 100%; }
 .nav-bar a{
@@ -537,6 +547,8 @@ html:not(.claro) .rodape{ background: var(--preto-2); }
 
 .rodape-linha{ height: 1px; background: var(--rosa); opacity: .7; margin: 28px 0 14px; }
 .rodape-base{ display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rodape-marca-nome{ display: inline-flex; align-items: center; gap: 14px; }
+.logo-pva-rodape{ display: block; height: 22px; width: auto; color: var(--offwhite); }
 .rodape-nome{ font-family: 'Archivo Black', 'Poppins', sans-serif; font-weight: 400; font-size: clamp(17px,1.8vw,21px); letter-spacing: -.01em; }
 .rodape .botao.principal{ min-height: 44px; padding: 0 22px; font-size: 14px; }
 /* voltar ao topo: setinha sobe um pouco no hover */
@@ -617,6 +629,11 @@ html.anima .foto-clip > img{ scale: 1.12; }
 @media (max-width: 600px){
     .card_contanier{ grid-template-columns: minmax(0,1fr); }
     .card_contanier > :last-child:nth-child(odd){ grid-column: auto; justify-self: stretch; width: auto; }
+    /* celular: a logo ocupa o lugar do nome no centro (o nome segue acessível a leitores de tela) */
+    .logo-pva{ grid-column: 2; grid-row: 1; justify-self: center; }
+    .logo-pva svg, header.rolou .logo-pva svg{ height: 26px; }
+    header .theme{ grid-column: 3; grid-row: 1; }
+    .topo > .marca{ display: none; } /* a logo ao lado já tem o rótulo "Pedro Viana Alves" */
     .nav-bar{ gap: 0; padding: 3px 6px; }
     .nav-bar a{ font-size: 13px; padding: 0 9px; }
     .nav-bar a::after{ left: 9px; right: 9px; }
@@ -636,6 +653,10 @@ html.anima .foto-clip > img{ scale: 1.12; }
     .topo{ display: contents; }
     .topo > span{ display: none; }
     .marca, header.rolou .marca{ font-size: 19px; order: 0; }
+    /* deitado: a logo substitui o nome na linha única do header */
+    .logo-pva{ order: 0; }
+    .logo-pva svg, header.rolou .logo-pva svg{ height: 22px; }
+    .topo > .marca{ display: none; } /* a logo ao lado já tem o rótulo "Pedro Viana Alves" */
     .nav-bar{ order: 1; }
     header .theme{ order: 2; flex: none; }
     .inicio1{ min-height: 0; padding-top: 12px; }
